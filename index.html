@@ -522,6 +522,76 @@
 </style>
 </head>
 <body>
+<!-- Layar password percobaan (khusus halaman dedy): password dibuat sendiri oleh pemilik
+     pada kunjungan pertama dan tersimpan sebagai hash di perangkat ini (localStorage). -->
+<script>
+(function(){
+  var KEY='bf-password-hash-v1', SES='bf-unlocked-v1';
+  try{ if(sessionStorage.getItem(SES)==='1') return; }catch(e){}
+  var has=false; try{ has=!!localStorage.getItem(KEY); }catch(e){}
+  var css=document.createElement('style');
+  css.textContent=
+   '#bf-gate{position:fixed;inset:0;z-index:2147483647;background:linear-gradient(160deg,#141a33,#1e2749);display:flex;align-items:center;justify-content:center;padding:20px;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}'
+  +'#bf-gate .card{background:#fffdf6;color:#1d2138;border-radius:18px;padding:28px 24px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center}'
+  +'#bf-gate h1{font-size:21px;margin:0 0 6px}#bf-gate p{font-size:14px;color:#6a6e8c;margin:0 0 18px;line-height:1.5}'
+  +'#bf-gate input{width:100%;box-sizing:border-box;padding:12px 14px;margin:0 0 12px;border:1px solid #e2d7bd;border-radius:12px;font-size:16px;background:#fff;color:#1d2138}'
+  +'#bf-gate button{width:100%;padding:12px;border:0;border-radius:12px;background:#b07f24;color:#fff;font-size:16px;font-weight:600;cursor:pointer}'
+  +'#bf-gate .err{color:#dc2626;font-size:13px;min-height:18px;margin:10px 0 0}'
+  +'#bf-gate .reset{background:none;color:#6a6e8c;font-size:13px;font-weight:400;margin-top:14px;text-decoration:underline;width:auto;padding:4px}';
+  document.head.appendChild(css);
+  var gate=document.createElement('div'); gate.id='bf-gate';
+  gate.innerHTML='<div class="card"><h1>Baca Firman Perjanjian Baru</h1>'
+    +'<p>'+(has?'Masukkan password Anda untuk membuka halaman ini.'
+             :'Buat password Anda sendiri untuk halaman ini. Password ini tersimpan di perangkat ini dan akan diminta setiap kali halaman dibuka.')+'</p>'
+    +'<input id="bf-pw" type="password" autocomplete="'+(has?'current-password':'new-password')+'" placeholder="Password" />'
+    +(has?'':'<input id="bf-pw2" type="password" autocomplete="new-password" placeholder="Ulangi password" />')
+    +'<button id="bf-go" type="button">'+(has?'Buka':'Simpan password &amp; buka')+'</button>'
+    +'<div class="err" id="bf-err"></div>'
+    +(has?'<button class="reset" id="bf-reset" type="button">Lupa password? Atur ulang di perangkat ini</button>':'')
+    +'</div>';
+  document.body.appendChild(gate);
+  document.documentElement.style.overflow='hidden';
+  var pw=document.getElementById('bf-pw'), err=document.getElementById('bf-err');
+  setTimeout(function(){pw.focus();},50);
+  function hash(s){
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('baca-firman:'+s)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+      });
+    }
+    var h=5381; for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0;
+    return Promise.resolve('h'+h.toString(16));
+  }
+  function unlock(){
+    try{sessionStorage.setItem(SES,'1');}catch(e){}
+    gate.remove(); document.documentElement.style.overflow='';
+  }
+  function submit(){
+    var v=pw.value;
+    if(!v||v.length<4){err.textContent='Password minimal 4 karakter.';return;}
+    if(!has){
+      var v2=document.getElementById('bf-pw2').value;
+      if(v!==v2){err.textContent='Password dan ulangannya tidak sama.';return;}
+      hash(v).then(function(h){ try{localStorage.setItem(KEY,h);}catch(e){} unlock(); });
+    }else{
+      hash(v).then(function(h){
+        var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+        if(h===saved) unlock(); else {err.textContent='Password salah. Coba lagi.'; pw.value=''; pw.focus();}
+      });
+    }
+  }
+  document.getElementById('bf-go').addEventListener('click',submit);
+  gate.addEventListener('keydown',function(e){ if(e.key==='Enter') submit(); });
+  var reset=document.getElementById('bf-reset');
+  if(reset) reset.addEventListener('click',function(){
+    if(confirm('Atur ulang password di perangkat ini? Anda akan diminta membuat password baru.')){
+      try{localStorage.removeItem(KEY);}catch(e){}
+      location.reload();
+    }
+  });
+})();
+</script>
+
 <main id="atas-halaman"></main>
 <div id="notice-slot"></div>
 <div id="nav-slot"></div>
