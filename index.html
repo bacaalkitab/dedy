@@ -6,6 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Baca Perjanjian Baru dalam Bahasa Indonesia (Alkitab Yang Terbuka) — 27 kitab, 260 pasal, pencarian ayat, tema, rencana baca, bookmark dan highlight. Gratis." />
 <link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#141a33" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 <title>Baca Firman Perjanjian Baru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2519,5 +2523,665 @@ window.addEventListener("beforeunload", function () {
 render();
 
 </script>
+<!-- ===== Paket fitur percobaan halaman dedy (22 Des 2026) =====
+     Panel fitur tambahan di atas aplikasi yang ada. Data fitur tersimpan
+     di localStorage perangkat ini dengan awalan bf-fitur-. -->
+<style>
+  #bf-fitur-btn{position:fixed;right:16px;bottom:88px;z-index:999990;background:linear-gradient(160deg,#1e2749,#141a33);color:#f7f1e3;border:1px solid #d9a441;border-radius:999px;padding:11px 18px;font:600 15px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 10px 28px rgba(20,26,51,.45);cursor:pointer}
+  #bf-fitur-panel{position:fixed;inset:0;z-index:999999;background:rgba(20,26,51,.72);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #bf-fitur-panel.open{display:block}
+  #bf-fitur-panel .sheet{max-width:680px;margin:0 auto;min-height:100%;background:#f7f1e3;color:#1d2138;padding:20px 16px 48px;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  @media (prefers-color-scheme:dark){#bf-fitur-panel .sheet{background:#10142a;color:#f0ead8}}
+  #bf-fitur-panel h2{font-family:Lora,Georgia,serif;font-size:26px;margin:4px 0 2px}
+  #bf-fitur-panel .sub{color:#6a6e8c;margin:0 0 16px;font-size:14px}
+  #bf-fitur-panel section{background:#fffdf6;border:1px solid #e2d7bd;border-radius:16px;padding:16px;margin:0 0 14px}
+  @media (prefers-color-scheme:dark){#bf-fitur-panel section{background:#1a2040;border-color:#2e3766}}
+  #bf-fitur-panel h3{margin:0 0 8px;font-size:17px}
+  #bf-fitur-panel p{font-size:14px;line-height:1.55;margin:0 0 10px}
+  #bf-fitur-panel .verse{font-family:Lora,Georgia,serif;font-size:17px;line-height:1.6}
+  #bf-fitur-panel .ref{color:#b07f24;font-weight:700;font-size:14px}
+  #bf-fitur-panel button{background:#b07f24;color:#fff;border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:0 6px 8px 0}
+  #bf-fitur-panel button.alt{background:#1e2749;color:#f7f1e3}
+  #bf-fitur-panel button.ghost{background:transparent;color:#b07f24;border:1px solid #b07f24}
+  #bf-fitur-panel button.on{background:#141a33;color:#d9a441;outline:2px solid #d9a441}
+  #bf-fitur-panel input[type=text],#bf-fitur-panel input[type=time],#bf-fitur-panel select,#bf-fitur-panel textarea{width:100%;box-sizing:border-box;padding:11px 12px;margin:0 0 10px;border:1px solid #e2d7bd;border-radius:11px;font-size:15px;background:#fff;color:#1d2138;font-family:inherit}
+  #bf-fitur-panel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #bf-fitur-panel .row>*{flex:0 1 auto}
+  #bf-fitur-panel ul{list-style:none;margin:0;padding:0}
+  #bf-fitur-panel li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:9px 0;border-top:1px solid #e2d7bd;font-size:14px;line-height:1.5}
+  #bf-fitur-panel li:first-child{border-top:0}
+  #bf-fitur-panel li .del,#bf-fitur-panel li .tog{padding:5px 10px;font-size:12px;margin:0;flex:0 0 auto}
+  #bf-fitur-panel .done{text-decoration:line-through;opacity:.65}
+  #bf-fitur-panel .small{font-size:12.5px;color:#6a6e8c}
+  #bf-fitur-panel .close{float:right;background:#141a33;color:#f7f1e3}
+  #bf-fitur-panel .theme-refs button{display:block;width:100%;text-align:left;background:transparent;color:inherit;border:1px solid #e2d7bd;font-weight:400;line-height:1.5}
+  #bf-fitur-panel .theme-refs button b{color:#b07f24}
+  #bf-fitur-msg{min-height:20px;font-size:14px;color:#b07f24;font-weight:600;margin:0 0 12px}
+</style>
+<button id="bf-fitur-btn" type="button" aria-haspopup="dialog">✦ Fitur</button>
+<div id="bf-fitur-panel" role="dialog" aria-modal="true" aria-label="Panel fitur Baca Firman">
+  <div class="sheet">
+    <button class="close" id="bf-fitur-close" type="button">Tutup ✕</button>
+    <h2 id="bf-sapaan">Shalom, Dedy</h2>
+    <p class="sub">Paket fitur percobaan — hanya di halaman ini, untuk direview sebelum dipasang ke link lain.</p>
+    <div id="bf-fitur-msg" role="status"></div>
+
+    <section>
+      <h3>⭐ Ayat favorit</h3>
+      <p class="verse" id="bf-fav-text"></p>
+      <p class="ref" id="bf-fav-ref"></p>
+      <input type="text" id="bf-fav-input" placeholder="Tulis referensi, mis. Yohanes 3:16" />
+      <div class="row">
+        <button type="button" id="bf-fav-save">Simpan ayat favorit</button>
+        <button type="button" class="ghost" id="bf-fav-daily">Pakai ayat hari ini</button>
+        <button type="button" class="alt" id="bf-fav-open">Buka ayatnya</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>📲 Install seperti aplikasi &amp; baca offline</h3>
+      <p>Pasang halaman ini di layar utama HP seperti aplikasi. Setelah dibuka sekali, halaman bisa dibuka lagi tanpa internet.</p>
+      <button type="button" id="bf-install">Install di HP</button>
+      <p class="small" id="bf-install-hint">Bila tombol tidak memunculkan pilihan install, buka menu browser (⋮ atau tombol Bagikan) lalu pilih “Tambahkan ke layar utama” / “Install aplikasi”.</p>
+    </section>
+
+    <section>
+      <h3>🖼️ Bagikan ayat jadi gambar</h3>
+      <p>Buat gambar ayat hari ini atau ayat favorit, siap dikirim lewat WhatsApp.</p>
+      <div class="row">
+        <button type="button" id="bf-share-daily">Gambar ayat hari ini</button>
+        <button type="button" class="alt" id="bf-share-fav">Gambar ayat favorit</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>🔗 Tautan langsung ke ayat</h3>
+      <p>Salin tautan yang langsung membuka ayatnya, mis. <span class="small">…/dedy/?ayat=JOH.3.16</span></p>
+      <div class="row">
+        <button type="button" id="bf-link-daily">Salin tautan ayat hari ini</button>
+        <button type="button" class="alt" id="bf-link-fav">Salin tautan ayat favorit</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>🎯 Rencana baca dengan target</h3>
+      <p id="bf-plan-info"></p>
+      <div class="row" id="bf-plan-targets">
+        <button type="button" data-days="90">90 hari</button>
+        <button type="button" data-days="180">180 hari</button>
+        <button type="button" data-days="365">365 hari</button>
+      </div>
+      <p class="small">Pengingat harian di kalender HP:</p>
+      <div class="row">
+        <input type="time" id="bf-remind-time" value="05:00" style="width:auto" />
+        <button type="button" class="alt" id="bf-remind">Unduh pengingat kalender (.ics)</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>🧠 Hafalan ayat</h3>
+      <p class="small">Pilih sumber ayat, lalu naikkan tingkatnya — kata-kata ditutup bertahap sampai hafal.</p>
+      <div class="row">
+        <button type="button" class="ghost" id="bf-memo-daily">Ayat hari ini</button>
+        <button type="button" class="ghost" id="bf-memo-fav">Ayat favorit</button>
+      </div>
+      <p class="verse" id="bf-memo-text"></p>
+      <p class="ref" id="bf-memo-ref"></p>
+      <div class="row" id="bf-memo-levels">
+        <button type="button" data-level="0">0 · Penuh</button>
+        <button type="button" data-level="1">1 · Tutup 25%</button>
+        <button type="button" data-level="2">2 · Tutup 50%</button>
+        <button type="button" data-level="3">3 · Tutup 75%</button>
+        <button type="button" data-level="4">4 · Hampir semua</button>
+      </div>
+      <button type="button" class="alt" id="bf-memo-show">Tampilkan lagi</button>
+    </section>
+
+    <section>
+      <h3>📝 Catatan renungan pribadi</h3>
+      <textarea id="bf-note-input" rows="3" placeholder="Tulis catatan renungan hari ini…"></textarea>
+      <button type="button" id="bf-note-add">Tambah catatan</button>
+      <ul id="bf-note-list"></ul>
+    </section>
+
+    <section>
+      <h3>🙏 Pokok doa</h3>
+      <input type="text" id="bf-prayer-input" placeholder="Tulis pokok doa…" />
+      <button type="button" id="bf-prayer-add">Tambah pokok doa</button>
+      <ul id="bf-prayer-list"></ul>
+    </section>
+
+    <section>
+      <h3>🎧 Dengarkan berurutan</h3>
+      <p id="bf-audio-info">Mendengarkan pasal yang sedang dibuka, lalu lanjut otomatis ke pasal berikutnya.</p>
+      <div class="row">
+        <label class="small">Kecepatan
+          <select id="bf-audio-rate" style="width:auto">
+            <option value="0.8">0,8×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option>
+            <option value="1.5">1,5×</option>
+          </select>
+        </label>
+        <label class="small">Timer berhenti
+          <select id="bf-audio-timer" style="width:auto">
+            <option value="0" selected>Tanpa timer</option>
+            <option value="10">10 menit</option>
+            <option value="20">20 menit</option>
+            <option value="30">30 menit</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" id="bf-audio-play">▶ Dengarkan berurutan</button>
+        <button type="button" class="alt" id="bf-audio-stop">■ Berhenti</button>
+      </div>
+      <p class="small" id="bf-audio-status"></p>
+    </section>
+
+    <section>
+      <h3>💛 Tema menurut keadaan</h3>
+      <div id="bf-themes"></div>
+    </section>
+
+    <section>
+      <h3>💾 Cadangan &amp; pulihkan data</h3>
+      <p>Cadangkan bookmark, highlight, progres baca, catatan, dan pokok doa ke satu file — berguna saat ganti HP. Password halaman tidak ikut dicadangkan.</p>
+      <div class="row">
+        <button type="button" id="bf-backup">Unduh cadangan (JSON)</button>
+        <button type="button" class="alt" id="bf-restore-btn">Pulihkan dari file…</button>
+        <input type="file" id="bf-restore-file" accept="application/json,.json" hidden />
+      </div>
+      <p class="small">Memulihkan akan menimpa data yang ada di perangkat ini dengan isi file cadangan.</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var PREFIX = "bf-fitur-";
+  function lsGet(key, fallback) {
+    try { var v = localStorage.getItem(PREFIX + key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {}
+  }
+  function el(id) { return document.getElementById(id); }
+  function msg(text) { el("bf-fitur-msg").textContent = text; }
+  function escHtml(s) {
+    return String(s).replace(/[&<>\"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function validRef(code, ch, v) {
+    var b = (typeof BY_CODE !== "undefined") && BY_CODE[code];
+    return !!(b && ch >= 1 && ch <= b.chapters.length && v >= 1 && v <= b.chapters[ch - 1].length);
+  }
+  function dailyRef() {
+    var d = verseOfTheDay();
+    return { code: d.code, chapter: d.chapter, verse: d.verse };
+  }
+  function favRef() {
+    var f = lsGet("favorit", null);
+    if (f && validRef(f.code, f.chapter, f.verse)) return f;
+    return dailyRef();
+  }
+  function refText(r) { return verseText(r.code, r.chapter, r.verse); }
+  function refName(r) { return refLabel(r.code, r.chapter, r.verse); }
+  function deepLink(r) {
+    var base = (location.protocol === "http:" || location.protocol === "https:")
+      ? location.origin + location.pathname
+      : "https://bacaalkitab.github.io/dedy/";
+    return base + "?ayat=" + r.code + "." + r.chapter + "." + r.verse;
+  }
+  function copyText(text, okMsg) {
+    function done() { msg(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function downloadBlob(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+
+  /* ---------- tema menurut keadaan (juga masuk Cari Tema) ---------- */
+  var EXTRA_THEMES = [
+    { key: "saat-cemas", label: "Saat Cemas", description: "Serahkan kekhawatiranmu kepada Allah; Ia memelihara kamu.", keyword: "khawatir",
+      refs: [["PHI",4,6],["1PE",5,7],["MAT",6,34],["JOH",14,27],["ROM",8,28]] },
+    { key: "saat-sakit", label: "Saat Sakit", description: "Penghiburan dan pengharapan di tengah kelemahan tubuh.", keyword: "sembuh",
+      refs: [["JAM",5,14],["JAM",5,15],["MAT",11,28],["2CO",12,9],["REV",21,4]] },
+    { key: "bersyukur", label: "Bersyukur", description: "Mengucap syukur dalam segala hal, sebab itulah kehendak Allah.", keyword: "syukur",
+      refs: [["1TH",5,18],["COL",3,17],["EPH",5,20],["PHI",4,6],["HEB",13,15]] },
+    { key: "keluarga", label: "Keluarga", description: "Kasih, pengampunan, dan kesatuan di dalam rumah tangga.", keyword: "keluarga",
+      refs: [["EPH",6,1],["COL",3,13],["1CO",13,4],["JOH",15,12],["ACT",16,31]] },
+    { key: "pekerjaan", label: "Pekerjaan", description: "Bekerja seperti untuk Tuhan, tidak jemu-jemu berbuat baik.", keyword: "pekerjaan",
+      refs: [["COL",3,23],["GAL",6,9],["MAT",6,33],["PHI",4,13],["2TH",3,10]] },
+    { key: "pencobaan", label: "Pengharapan dalam Pencobaan", description: "Allah setia; Ia menyediakan jalan keluar dan memulihkan.", keyword: "pencobaan",
+      refs: [["1CO",10,13],["JAM",1,12],["HEB",4,15],["ROM",8,37],["1PE",5,10]] }
+  ];
+  if (typeof THEMES !== "undefined" && Array.isArray(THEMES)) {
+    EXTRA_THEMES.forEach(function (t) {
+      var exists = THEMES.some(function (x) { return x.key === t.key; });
+      if (!exists) THEMES.push(t);
+    });
+  }
+
+  /* ---------- panel buka/tutup ---------- */
+  var panel = el("bf-fitur-panel");
+  el("bf-fitur-btn").addEventListener("click", function () {
+    renderAll();
+    panel.classList.add("open");
+    panel.scrollTop = 0;
+  });
+  el("bf-fitur-close").addEventListener("click", function () { panel.classList.remove("open"); });
+  panel.addEventListener("click", function (e) { if (e.target === panel) panel.classList.remove("open"); });
+
+  /* ---------- ayat favorit & sapaan ---------- */
+  function renderFav() {
+    var r = favRef();
+    el("bf-fav-text").textContent = "“" + refText(r) + "”";
+    el("bf-fav-ref").textContent = refName(r) + " (AYT)";
+  }
+  el("bf-fav-save").addEventListener("click", function () {
+    var q = el("bf-fav-input").value.trim();
+    if (!q) { msg("Tulis dulu referensinya, mis. Yohanes 3:16."); return; }
+    var p = (typeof parseRef === "function") ? parseRef(q) : null;
+    if (!p) { msg("Referensi tidak dikenali. Contoh: Yohanes 3:16."); return; }
+    if (p.error) { msg(p.error); return; }
+    lsSet("favorit", { code: p.code, chapter: p.ch, verse: p.v || 1 });
+    el("bf-fav-input").value = "";
+    renderFav(); renderMemo();
+    msg("Ayat favorit disimpan: " + refName(favRef()) + ".");
+  });
+  el("bf-fav-daily").addEventListener("click", function () {
+    lsSet("favorit", dailyRef()); renderFav(); renderMemo();
+    msg("Ayat favorit diatur ke ayat hari ini.");
+  });
+  el("bf-fav-open").addEventListener("click", function () {
+    var r = favRef(); panel.classList.remove("open"); openChapter(r.code, r.chapter, r.verse);
+  });
+
+  /* ---------- install & offline ---------- */
+  var installPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); installPrompt = e;
+    el("bf-install-hint").textContent = "Perangkat ini siap: tekan tombol Install di atas.";
+  });
+  el("bf-install").addEventListener("click", function () {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(function (choice) {
+        msg(choice && choice.outcome === "accepted" ? "Terima kasih, aplikasi sedang dipasang." : "Install dibatalkan; bisa dicoba lagi kapan pun.");
+        installPrompt = null;
+      });
+    } else {
+      msg("Pilihan install otomatis belum tersedia di browser ini — pakai menu browser lalu “Tambahkan ke layar utama”.");
+    }
+  });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline tidak tersedia, halaman tetap jalan */ });
+    });
+  }
+
+  /* ---------- gambar ayat siap WhatsApp ---------- */
+  function wrapText(ctx, text, maxWidth) {
+    var words = text.split(/\s+/), lines = [], line = "";
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function shareVerseImage(r) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1080;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+    grad.addColorStop(0, "#141a33"); grad.addColorStop(1, "#1e2749");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, 984, 984);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#d9a441";
+    ctx.font = "600 40px Georgia, serif";
+    ctx.fillText("BACA FIRMAN PERJANJIAN BARU", 540, 170);
+    ctx.fillStyle = "#f7f1e3";
+    var text = "“" + refText(r) + "”";
+    var size = 58, lines;
+    do {
+      ctx.font = "italic 500 " + size + "px Georgia, serif";
+      lines = wrapText(ctx, text, 860);
+      size -= 4;
+    } while (lines.length * (size + 22) > 560 && size > 30);
+    var y = 540 - (lines.length * (size + 22)) / 2 + size;
+    lines.forEach(function (ln) { ctx.fillText(ln, 540, y); y += size + 22; });
+    ctx.fillStyle = "#d9a441";
+    ctx.font = "700 46px Georgia, serif";
+    ctx.fillText(refName(r) + " (AYT)", 540, y + 46);
+    ctx.fillStyle = "#f7f1e3";
+    ctx.font = "34px Arial, sans-serif";
+    ctx.fillText("bacaalkitab.github.io/dedy", 540, 950);
+    canvas.toBlob(function (blob) {
+      if (!blob) { msg("Gambar tidak bisa dibuat di perangkat ini."); return; }
+      var file = null;
+      try { file = new File([blob], "ayat-baca-firman.png", { type: "image/png" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], title: "Baca Firman Perjanjian Baru", text: refName(r) })
+          .then(function () { msg("Gambar ayat dibagikan."); })
+          .catch(function () { downloadBlob(blob, "ayat-baca-firman.png"); msg("Gambar ayat diunduh."); });
+      } else {
+        downloadBlob(blob, "ayat-baca-firman.png");
+        msg("Gambar ayat diunduh — tinggal kirim lewat WhatsApp.");
+      }
+    }, "image/png");
+  }
+  el("bf-share-daily").addEventListener("click", function () { shareVerseImage(dailyRef()); });
+  el("bf-share-fav").addEventListener("click", function () { shareVerseImage(favRef()); });
+
+  /* ---------- tautan langsung ---------- */
+  el("bf-link-daily").addEventListener("click", function () {
+    copyText(deepLink(dailyRef()), "Tautan ayat hari ini disalin.");
+  });
+  el("bf-link-fav").addEventListener("click", function () {
+    copyText(deepLink(favRef()), "Tautan ayat favorit disalin.");
+  });
+  (function openDeepLink() {
+    try {
+      var m = /[?&]ayat=([A-Za-z0-9]+)\.(\d+)\.(\d+)/.exec(location.search);
+      if (!m) return;
+      var code = m[1].toUpperCase(), ch = parseInt(m[2], 10), v = parseInt(m[3], 10);
+      if (validRef(code, ch, v)) setTimeout(function () { openChapter(code, ch, v); }, 120);
+    } catch (e) {}
+  })();
+
+  /* ---------- rencana baca target & pengingat ---------- */
+  function renderPlan() {
+    var days = lsGet("target-hari", 180);
+    var total = (typeof TOTAL_CHAPTERS !== "undefined") ? TOTAL_CHAPTERS : 260;
+    var done = (typeof store !== "undefined" && store.progress) ? store.progress.length : 0;
+    var remaining = Math.max(0, total - done);
+    var perDay = Math.max(1, Math.ceil(total / days));
+    var streak = (typeof streakDays === "function") ? streakDays() : 0;
+    var finish = remaining ? new Date(Date.now() + Math.ceil(remaining / perDay) * 86400000) : null;
+    el("bf-plan-info").innerHTML =
+      "Target selesai Perjanjian Baru (" + total + " pasal) dalam <b>" + days + " hari</b>: " +
+      "baca sekitar <b>" + perDay + " pasal/hari</b> (" + (total / days).toFixed(1).replace(".", ",") + " tepatnya).<br>" +
+      "Progres: <b>" + done + " dari " + total + " pasal</b> selesai, tersisa " + remaining + ". " +
+      "Hari berturut-turut membaca: <b>" + streak + " hari</b>." +
+      (finish ? "<br>Perkiraan selesai: <b>" + finish.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + "</b> bila konsisten." : "<br>Semua pasal sudah selesai. Puji Tuhan!");
+    var btns = el("bf-plan-targets").querySelectorAll("button");
+    btns.forEach(function (b) { b.classList.toggle("on", parseInt(b.getAttribute("data-days"), 10) === days); });
+    var t = lsGet("jam-pengingat", "05:00");
+    if (t) el("bf-remind-time").value = t;
+  }
+  el("bf-plan-targets").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-days]"); if (!b) return;
+    lsSet("target-hari", parseInt(b.getAttribute("data-days"), 10));
+    renderPlan(); msg("Target rencana baca disimpan.");
+  });
+  el("bf-remind").addEventListener("click", function () {
+    var t = el("bf-remind-time").value || "05:00";
+    lsSet("jam-pengingat", t);
+    var parts = t.split(":"), hh = parts[0], mm = parts[1] || "00";
+    var now = new Date();
+    function pad(n) { return ("0" + n).slice(-2); }
+    var stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "T" + pad(hh) + pad(mm) + "00";
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Baca Firman//Pengingat//ID",
+      "BEGIN:VEVENT", "UID:baca-firman-" + Date.now() + "@bacaalkitab.github.io",
+      "DTSTAMP:" + stamp, "DTSTART:" + stamp, "RRULE:FREQ=DAILY",
+      "SUMMARY:Baca Firman Perjanjian Baru",
+      "DESCRIPTION:Waktunya membaca Firman hari ini: https://bacaalkitab.github.io/dedy/",
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Baca Firman", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    downloadBlob(new Blob([ics], { type: "text/calendar" }), "pengingat-baca-firman.ics");
+    msg("File pengingat diunduh — buka file itu untuk menambahkannya ke kalender.");
+  });
+
+  /* ---------- hafalan ayat ---------- */
+  var memoSource = "daily", memoLevel = 0;
+  function memoRef() { return memoSource === "fav" ? favRef() : dailyRef(); }
+  function maskVerse(text, level) {
+    if (level === 0) return text;
+    var words = text.split(/(\s+)/), wi = -1;
+    return words.map(function (w) {
+      if (!/\S/.test(w)) return w;
+      wi++;
+      var hide = level === 1 ? (wi % 4 === 3)
+        : level === 2 ? (wi % 2 === 1)
+        : level === 3 ? (wi % 4 !== 0)
+        : true;
+      if (!hide) return w;
+      var core = w.replace(/[^\p{L}\p{N}]/gu, "");
+      if (level === 4 && core.length > 1) return core.charAt(0) + "＿".repeat(Math.min(core.length - 1, 8));
+      return "＿".repeat(Math.max(2, Math.min(core.length, 10)));
+    }).join("");
+  }
+  function renderMemo() {
+    var r = memoRef();
+    el("bf-memo-text").textContent = "“" + maskVerse(refText(r), memoLevel) + "”";
+    el("bf-memo-ref").textContent = refName(r) + " (AYT) · tingkat " + memoLevel;
+    el("bf-memo-levels").querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("on", parseInt(b.getAttribute("data-level"), 10) === memoLevel);
+    });
+  }
+  el("bf-memo-daily").addEventListener("click", function () { memoSource = "daily"; memoLevel = 0; renderMemo(); });
+  el("bf-memo-fav").addEventListener("click", function () { memoSource = "fav"; memoLevel = 0; renderMemo(); });
+  el("bf-memo-levels").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-level]"); if (!b) return;
+    memoLevel = parseInt(b.getAttribute("data-level"), 10); renderMemo();
+  });
+  el("bf-memo-show").addEventListener("click", function () { memoLevel = 0; renderMemo(); });
+
+  /* ---------- catatan & pokok doa ---------- */
+  function renderNotes() {
+    var notes = lsGet("catatan", []);
+    el("bf-note-list").innerHTML = notes.length ? notes.map(function (n) {
+      return "<li><span>" + escHtml(n.text) + "<br><span class='small'>" +
+        new Date(n.created).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) +
+        "</span></span><button type='button' class='del alt' data-note-del='" + n.id + "'>Hapus</button></li>";
+    }).join("") : "<li><span class='small'>Belum ada catatan.</span></li>";
+  }
+  el("bf-note-add").addEventListener("click", function () {
+    var text = el("bf-note-input").value.trim();
+    if (!text) { msg("Tulis dulu catatannya."); return; }
+    var notes = lsGet("catatan", []);
+    notes.unshift({ id: Date.now(), text: text, created: new Date().toISOString() });
+    lsSet("catatan", notes); el("bf-note-input").value = ""; renderNotes();
+    msg("Catatan disimpan di perangkat ini.");
+  });
+  el("bf-note-list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-note-del]"); if (!b) return;
+    var id = parseInt(b.getAttribute("data-note-del"), 10);
+    lsSet("catatan", lsGet("catatan", []).filter(function (n) { return n.id !== id; }));
+    renderNotes(); msg("Catatan dihapus.");
+  });
+  function renderPrayers() {
+    var prayers = lsGet("pokok-doa", []);
+    el("bf-prayer-list").innerHTML = prayers.length ? prayers.map(function (p) {
+      return "<li><span class='" + (p.done ? "done" : "") + "'>" + (p.done ? "✓ " : "") + escHtml(p.text) +
+        (p.done ? "<br><span class='small'>Sudah terjawab — puji Tuhan!</span>" : "") + "</span>" +
+        "<span class='row'><button type='button' class='tog' data-prayer-tog='" + p.id + "'>" +
+        (p.done ? "Buka lagi" : "Terjawab") + "</button>" +
+        "<button type='button' class='del alt' data-prayer-del='" + p.id + "'>Hapus</button></span></li>";
+    }).join("") : "<li><span class='small'>Belum ada pokok doa.</span></li>";
+  }
+  el("bf-prayer-add").addEventListener("click", function () {
+    var text = el("bf-prayer-input").value.trim();
+    if (!text) { msg("Tulis dulu pokok doanya."); return; }
+    var prayers = lsGet("pokok-doa", []);
+    prayers.unshift({ id: Date.now(), text: text, done: false, created: new Date().toISOString() });
+    lsSet("pokok-doa", prayers); el("bf-prayer-input").value = ""; renderPrayers();
+    msg("Pokok doa disimpan.");
+  });
+  el("bf-prayer-list").addEventListener("click", function (e) {
+    var tog = e.target.closest("button[data-prayer-tog]");
+    var del = e.target.closest("button[data-prayer-del]");
+    var prayers = lsGet("pokok-doa", []);
+    if (tog) {
+      var id1 = parseInt(tog.getAttribute("data-prayer-tog"), 10);
+      prayers.forEach(function (p) { if (p.id === id1) p.done = !p.done; });
+      lsSet("pokok-doa", prayers); renderPrayers();
+    } else if (del) {
+      var id2 = parseInt(del.getAttribute("data-prayer-del"), 10);
+      lsSet("pokok-doa", prayers.filter(function (p) { return p.id !== id2; }));
+      renderPrayers(); msg("Pokok doa dihapus.");
+    }
+  });
+
+  /* ---------- audio berurutan ---------- */
+  var seq = { playing: false, timer: null, idx: -1 };
+  function chapterIndex(code, ch) {
+    if (typeof ALL_CHAPTERS === "undefined") return -1;
+    for (var i = 0; i < ALL_CHAPTERS.length; i++) {
+      if (ALL_CHAPTERS[i].code === code && ALL_CHAPTERS[i].chapter === ch) return i;
+    }
+    return -1;
+  }
+  function pickVoice() {
+    var voices = window.speechSynthesis.getVoices(), v = null;
+    voices.forEach(function (x) { if (!v && x.lang.toLowerCase().indexOf("id") === 0) v = x; });
+    if (!v) voices.forEach(function (x) { if (!v && x.lang.toLowerCase().indexOf("ms") === 0) v = x; });
+    return v;
+  }
+  function speakChapterAt(idx) {
+    if (!seq.playing) return;
+    if (idx < 0 || idx >= ALL_CHAPTERS.length) { stopSeq("Selesai — sudah sampai akhir Perjanjian Baru."); return; }
+    seq.idx = idx;
+    var item = ALL_CHAPTERS[idx];
+    var book = BY_CODE[item.code];
+    var verses = book.chapters[item.chapter - 1];
+    el("bf-audio-status").textContent = "Sedang didengarkan: " + refLabel(item.code, item.chapter) +
+      " (" + verses.length + " ayat). Pasal berikutnya menyusul otomatis.";
+    var rate = parseFloat(el("bf-audio-rate").value) || 1;
+    var queue = [book.name + " pasal " + item.chapter + "."].concat(
+      verses.map(function (t, i) { return "Ayat " + (i + 1) + ". " + t; }));
+    var qi = 0;
+    (function next() {
+      if (!seq.playing) return;
+      if (qi >= queue.length) { speakChapterAt(idx + 1); return; }
+      var utter = new SpeechSynthesisUtterance(queue[qi++]);
+      utter.lang = "id-ID"; utter.rate = rate;
+      var voice = pickVoice(); if (voice) utter.voice = voice;
+      utter.onend = next;
+      utter.onerror = function (e) {
+        if (e.error === "canceled" || e.error === "interrupted") return;
+        next();
+      };
+      window.speechSynthesis.speak(utter);
+    })();
+  }
+  function stopSeq(note) {
+    seq.playing = false;
+    if (seq.timer) { clearTimeout(seq.timer); seq.timer = null; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    el("bf-audio-status").textContent = note || "";
+  }
+  el("bf-audio-play").addEventListener("click", function () {
+    if (!("speechSynthesis" in window)) { msg("Perangkat ini tidak mendukung audio bacaan."); return; }
+    if (typeof stopAudio === "function") stopAudio();
+    window.speechSynthesis.cancel();
+    seq.playing = true;
+    var minutes = parseInt(el("bf-audio-timer").value, 10) || 0;
+    if (seq.timer) clearTimeout(seq.timer);
+    if (minutes > 0) {
+      seq.timer = setTimeout(function () { stopSeq("Timer selesai — audio berhenti. Selamat beristirahat."); }, minutes * 60000);
+    }
+    var startIdx = (typeof state !== "undefined") ? chapterIndex(state.bookCode, state.chapter) : 0;
+    speakChapterAt(startIdx >= 0 ? startIdx : 0);
+  });
+  el("bf-audio-stop").addEventListener("click", function () { stopSeq("Audio dihentikan."); });
+
+  /* ---------- tema menurut keadaan: tampilkan ---------- */
+  function renderThemes() {
+    el("bf-themes").innerHTML = EXTRA_THEMES.map(function (t) {
+      var refs = t.refs.filter(function (r) { return validRef(r[0], r[1], r[2]); }).map(function (r) {
+        return "<button type='button' data-theme-ref='" + r[0] + "." + r[1] + "." + r[2] + "'><b>" +
+          escHtml(refLabel(r[0], r[1], r[2])) + "</b> — " + escHtml(verseText(r[0], r[1], r[2])) + "</button>";
+      }).join("");
+      return "<h3 style='margin-top:14px'>" + escHtml(t.label) + "</h3><p class='small'>" +
+        escHtml(t.description) + "</p><div class='theme-refs'>" + refs + "</div>";
+    }).join("");
+  }
+  el("bf-themes").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-theme-ref]"); if (!b) return;
+    var p = b.getAttribute("data-theme-ref").split(".");
+    panel.classList.remove("open");
+    openChapter(p[0], parseInt(p[1], 10), parseInt(p[2], 10));
+  });
+
+  /* ---------- cadangan & pulihkan ---------- */
+  el("bf-backup").addEventListener("click", function () {
+    var data = { aplikasi: "Baca Firman Perjanjian Baru", versi: 1, dibuat: new Date().toISOString(), store: null, fitur: {} };
+    try { data.store = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) {}
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(PREFIX) === 0) {
+        try { data.fitur[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { data.fitur[k] = localStorage.getItem(k); }
+      }
+    }
+    var d = new Date();
+    var name = "cadangan-baca-firman-" + d.getFullYear() + "-" +
+      ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) + ".json";
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), name);
+    msg("File cadangan diunduh. Simpan baik-baik, mis. di Google Drive.");
+  });
+  el("bf-restore-btn").addEventListener("click", function () { el("bf-restore-file").click(); });
+  el("bf-restore-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result));
+        if (!data || typeof data !== "object" || !("store" in data)) throw new Error("format");
+        if (!confirm("Pulihkan data dari file ini? Data Baca Firman yang ada di perangkat ini akan tertimpa.")) return;
+        if (data.store) localStorage.setItem(STORE_KEY, JSON.stringify(data.store));
+        var old = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf(PREFIX) === 0) old.push(k);
+        }
+        old.forEach(function (k) { localStorage.removeItem(k); });
+        if (data.fitur && typeof data.fitur === "object") {
+          Object.keys(data.fitur).forEach(function (k) {
+            if (k.indexOf(PREFIX) === 0) localStorage.setItem(k, JSON.stringify(data.fitur[k]));
+          });
+        }
+        msg("Data dipulihkan. Halaman dimuat ulang…");
+        setTimeout(function () { location.reload(); }, 700);
+      } catch (err) {
+        msg("File itu bukan cadangan Baca Firman yang valid.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  function renderAll() {
+    renderFav(); renderPlan(); renderMemo(); renderNotes(); renderPrayers(); renderThemes();
+    if (typeof state !== "undefined") {
+      el("bf-audio-info").textContent = "Mendengarkan mulai dari " + refLabel(state.bookCode, state.chapter) +
+        " (pasal yang sedang dibuka), lalu lanjut otomatis ke pasal berikutnya.";
+    }
+  }
+  renderAll();
+})();
+</script>
+<!-- ===== akhir paket fitur percobaan halaman dedy ===== -->
 </body>
 </html>
