@@ -596,6 +596,79 @@
 })();
 </script>
 
+<!-- ===== Renungan Hari Ini + video (ditambah 24 Des 2026, persetujuan Dedy untuk semua halaman) =====
+     Cara update harian: tambahkan entri baru di awal array JSON #bf-renungan-data
+     (tanggal, hari, judul, ayat, referensi, isi, doa, youtubeId, youtubeUrl, tiktokUrl).
+     Isi youtubeId (mis. "abc123XYZ") agar video YouTube tampil sebagai embed yang bisa diputar;
+     bila kosong, halaman menampilkan tautan TikTok/channel sebagai cadangan. -->
+<style>
+  #bf-renungan{max-width:48rem;margin:0 auto;padding:1.25rem 1rem 0}
+  @media (min-width:640px){#bf-renungan{padding-top:2.5rem}}
+  #bf-renungan .kartu{background:var(--surface,#fffdf6);border:1px solid var(--border,#e2d7bd);border-radius:14px;padding:1.25rem 1.25rem 1rem;box-shadow:0 2px 10px rgba(20,26,51,.06)}
+  #bf-renungan .label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#b07f24);font-weight:700;margin:0 0 .35rem}
+  #bf-renungan h2{font-family:"Lora",Georgia,serif;font-size:1.5rem;line-height:1.25;margin:0 0 .25rem}
+  #bf-renungan .tanggal{color:var(--dim,#6a6e8c);font-size:.9rem;margin:0 0 .9rem}
+  #bf-renungan blockquote{margin:0 0 .9rem;padding:.75rem 1rem;border-left:4px solid var(--gold,#d9a441);background:var(--surface-alt,#efe6d2);border-radius:0 10px 10px 0;font-family:"Lora",Georgia,serif;font-style:italic;line-height:1.6}
+  #bf-renungan blockquote .ref{display:block;margin-top:.4rem;font-style:normal;font-weight:700;font-size:.9rem}
+  #bf-renungan p.isi,#bf-renungan p.doa{line-height:1.7;margin:0 0 .9rem}
+  #bf-renungan .video{position:relative;aspect-ratio:9/16;max-height:560px;margin:0 auto 1rem;width:min(100%,315px);background:#141a33;border-radius:12px;overflow:hidden}
+  #bf-renungan .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #bf-renungan .tombol-video{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .5rem}
+  #bf-renungan .tombol-video a{display:inline-block;padding:.65rem 1rem;border-radius:999px;background:var(--accent,#b07f24);color:var(--on-accent,#fff);text-decoration:none;font-weight:700}
+  #bf-renungan .tombol-video a.sekunder{background:transparent;color:var(--accent,#b07f24);border:1.5px solid var(--accent,#b07f24)}
+  #bf-renungan .catatan{color:var(--dim,#6a6e8c);font-size:.85rem;margin:0 0 .5rem}
+</style>
+<section id="bf-renungan" aria-label="Renungan hari ini"></section>
+<script type="application/json" id="bf-renungan-data">
+[
+  {
+    "tanggal": "2026-12-24",
+    "hari": "Kamis, 24 Desember 2026",
+    "judul": "Dari Betlehem yang Kecil",
+    "ayat": "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.",
+    "referensi": "Mikha 5:1",
+    "isi": "Malam ini kita menyambut Natal, dan kisahnya dimulai bukan dari istana, melainkan dari Betlehem yang kecil dan sederhana. Tuhan sering bekerja melalui hal-hal yang tampak kecil: usaha yang dirintis pelan-pelan, keluarga yang dijaga dengan setia, kebaikan sederhana yang kita lakukan setiap hari. Jangan remehkan langkah kecil hari ini, karena di tangan Tuhan yang kecil pun bisa menjadi berkat besar. Sambutlah malam Natal ini dengan hati yang tenang dan penuh syukur.",
+    "doa": "Tuhan Yesus, terima kasih karena Engkau datang dengan kerendahan hati untuk menyelamatkan kami. Berkati keluarga dan pekerjaan kami hari ini, dan penuhi hati kami dengan damai Natal-Mu. Amin.",
+    "youtubeId": "",
+    "youtubeUrl": "",
+    "tiktokUrl": "https://www.tiktok.com/@tpgsurabaya/video/7722637626704039189"
+  }
+]
+</script>
+<script>
+(function () {
+  var host = document.getElementById("bf-renungan");
+  var raw = document.getElementById("bf-renungan-data");
+  if (!host || !raw) return;
+  var data;
+  try { data = JSON.parse(raw.textContent); } catch (e) { return; }
+  if (!data || !data.length) return;
+  var now = new Date();
+  var today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+  var r = data[0];
+  for (var i = 0; i < data.length; i++) { if (data[i].tanggal === today) { r = data[i]; break; } }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var h = '<div class="kartu">';
+  h += '<p class="label">Renungan Hari Ini</p>';
+  h += "<h2>" + esc(r.judul) + "</h2>";
+  h += '<p class="tanggal">' + esc(r.hari) + "</p>";
+  h += "<blockquote>“" + esc(r.ayat) + '”<span class="ref">— ' + esc(r.referensi) + "</span></blockquote>";
+  h += '<p class="isi">' + esc(r.isi) + "</p>";
+  h += '<p class="doa"><strong>Doa:</strong> ' + esc(r.doa) + "</p>";
+  if (r.youtubeId) {
+    h += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(r.youtubeId) + '" title="Video renungan: ' + esc(r.judul) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  }
+  h += '<div class="tombol-video">';
+  if (r.youtubeUrl) h += '<a href="' + esc(r.youtubeUrl) + '" target="_blank" rel="noopener">▶ Tonton di YouTube</a>';
+  if (r.tiktokUrl) h += '<a class="' + (r.youtubeUrl ? "sekunder" : "") + '" href="' + esc(r.tiktokUrl) + '" target="_blank" rel="noopener">▶ Tonton video renungan</a>';
+  h += '<a class="sekunder" href="https://www.youtube.com/@hubungankeluargaharmonis" target="_blank" rel="noopener">Channel YouTube Hubungan Keluarga Harmonis</a>';
+  h += "</div>";
+  if (!r.youtubeId) h += '<p class="catatan">Video renungan hari ini bisa ditonton lewat tombol di atas; versi YouTube menyusul di channel Hubungan Keluarga Harmonis.</p>';
+  h += "</div>";
+  host.innerHTML = h;
+})();
+</script>
+<!-- ===== akhir Renungan Hari Ini ===== -->
 <main id="atas-halaman"></main>
 <div id="notice-slot"></div>
 <div id="nav-slot"></div>
