@@ -2667,15 +2667,6 @@ render();
     </section>
 
     <section>
-      <h3>🔗 Tautan langsung ke ayat</h3>
-      <p>Salin tautan yang langsung membuka ayatnya, mis. <span class="small">…/dedy/?ayat=JOH.3.16</span></p>
-      <div class="row">
-        <button type="button" id="bf-link-daily">Salin tautan ayat hari ini</button>
-        <button type="button" class="alt" id="bf-link-fav">Salin tautan ayat favorit</button>
-      </div>
-    </section>
-
-    <section>
       <h3>🎯 Rencana baca dengan target</h3>
       <p id="bf-plan-info"></p>
       <div class="row" id="bf-plan-targets">
@@ -2965,13 +2956,6 @@ render();
   el("bf-share-daily").addEventListener("click", function () { shareVerseImage(dailyRef()); });
   el("bf-share-fav").addEventListener("click", function () { shareVerseImage(favRef()); });
 
-  /* ---------- tautan langsung ---------- */
-  el("bf-link-daily").addEventListener("click", function () {
-    copyText(deepLink(dailyRef()), "Tautan ayat hari ini disalin.");
-  });
-  el("bf-link-fav").addEventListener("click", function () {
-    copyText(deepLink(favRef()), "Tautan ayat favorit disalin.");
-  });
   (function openDeepLink() {
     try {
       var m = /[?&]ayat=([A-Za-z0-9]+)\.(\d+)\.(\d+)/.exec(location.search);
