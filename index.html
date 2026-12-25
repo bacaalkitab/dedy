@@ -2649,6 +2649,20 @@ render();
     <div id="bf-fitur-msg" role="status"></div>
 
     <section>
+      <h3>📝 Catatan renungan pribadi</h3>
+      <textarea id="bf-note-input" rows="3" placeholder="Tulis catatan renungan hari ini…"></textarea>
+      <button type="button" id="bf-note-add">Tambah catatan</button>
+      <ul id="bf-note-list"></ul>
+    </section>
+
+    <section>
+      <h3>🙏 Pokok doa</h3>
+      <input type="text" id="bf-prayer-input" placeholder="Tulis pokok doa…" />
+      <button type="button" id="bf-prayer-add">Tambah pokok doa</button>
+      <ul id="bf-prayer-list"></ul>
+    </section>
+
+    <section>
       <h3>⭐ Ayat favorit</h3>
       <p class="verse" id="bf-fav-text"></p>
       <p class="ref" id="bf-fav-ref"></p>
@@ -2701,48 +2715,6 @@ render();
         <button type="button" data-level="4">4 · Hampir semua</button>
       </div>
       <button type="button" class="alt" id="bf-memo-show">Tampilkan lagi</button>
-    </section>
-
-    <section>
-      <h3>📝 Catatan renungan pribadi</h3>
-      <textarea id="bf-note-input" rows="3" placeholder="Tulis catatan renungan hari ini…"></textarea>
-      <button type="button" id="bf-note-add">Tambah catatan</button>
-      <ul id="bf-note-list"></ul>
-    </section>
-
-    <section>
-      <h3>🙏 Pokok doa</h3>
-      <input type="text" id="bf-prayer-input" placeholder="Tulis pokok doa…" />
-      <button type="button" id="bf-prayer-add">Tambah pokok doa</button>
-      <ul id="bf-prayer-list"></ul>
-    </section>
-
-    <section>
-      <h3>🎧 Dengarkan berurutan</h3>
-      <p id="bf-audio-info">Mendengarkan pasal yang sedang dibuka, lalu lanjut otomatis ke pasal berikutnya.</p>
-      <div class="row">
-        <label class="small">Kecepatan
-          <select id="bf-audio-rate" style="width:auto">
-            <option value="0.8">0,8×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.25">1,25×</option>
-            <option value="1.5">1,5×</option>
-          </select>
-        </label>
-        <label class="small">Timer berhenti
-          <select id="bf-audio-timer" style="width:auto">
-            <option value="0" selected>Tanpa timer</option>
-            <option value="10">10 menit</option>
-            <option value="20">20 menit</option>
-            <option value="30">30 menit</option>
-          </select>
-        </label>
-      </div>
-      <div class="row">
-        <button type="button" id="bf-audio-play">▶ Dengarkan berurutan</button>
-        <button type="button" class="alt" id="bf-audio-stop">■ Berhenti</button>
-      </div>
-      <p class="small" id="bf-audio-status"></p>
     </section>
 
     <section>
@@ -3109,69 +3081,6 @@ render();
     }
   });
 
-  /* ---------- audio berurutan ---------- */
-  var seq = { playing: false, timer: null, idx: -1 };
-  function chapterIndex(code, ch) {
-    if (typeof ALL_CHAPTERS === "undefined") return -1;
-    for (var i = 0; i < ALL_CHAPTERS.length; i++) {
-      if (ALL_CHAPTERS[i].code === code && ALL_CHAPTERS[i].chapter === ch) return i;
-    }
-    return -1;
-  }
-  function pickVoice() {
-    var voices = window.speechSynthesis.getVoices(), v = null;
-    voices.forEach(function (x) { if (!v && x.lang.toLowerCase().indexOf("id") === 0) v = x; });
-    if (!v) voices.forEach(function (x) { if (!v && x.lang.toLowerCase().indexOf("ms") === 0) v = x; });
-    return v;
-  }
-  function speakChapterAt(idx) {
-    if (!seq.playing) return;
-    if (idx < 0 || idx >= ALL_CHAPTERS.length) { stopSeq("Selesai — sudah sampai akhir Alkitab."); return; }
-    seq.idx = idx;
-    var item = ALL_CHAPTERS[idx];
-    var book = BY_CODE[item.code];
-    var verses = book.chapters[item.chapter - 1];
-    el("bf-audio-status").textContent = "Sedang didengarkan: " + refLabel(item.code, item.chapter) +
-      " (" + verses.length + " ayat). Pasal berikutnya menyusul otomatis.";
-    var rate = parseFloat(el("bf-audio-rate").value) || 1;
-    var queue = [book.name + " pasal " + item.chapter + "."].concat(
-      verses.map(function (t, i) { return "Ayat " + (i + 1) + ". " + t; }));
-    var qi = 0;
-    (function next() {
-      if (!seq.playing) return;
-      if (qi >= queue.length) { speakChapterAt(idx + 1); return; }
-      var utter = new SpeechSynthesisUtterance(queue[qi++]);
-      utter.lang = "id-ID"; utter.rate = rate;
-      var voice = pickVoice(); if (voice) utter.voice = voice;
-      utter.onend = next;
-      utter.onerror = function (e) {
-        if (e.error === "canceled" || e.error === "interrupted") return;
-        next();
-      };
-      window.speechSynthesis.speak(utter);
-    })();
-  }
-  function stopSeq(note) {
-    seq.playing = false;
-    if (seq.timer) { clearTimeout(seq.timer); seq.timer = null; }
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    el("bf-audio-status").textContent = note || "";
-  }
-  el("bf-audio-play").addEventListener("click", function () {
-    if (!("speechSynthesis" in window)) { msg("Perangkat ini tidak mendukung audio bacaan."); return; }
-    if (typeof stopAudio === "function") stopAudio();
-    window.speechSynthesis.cancel();
-    seq.playing = true;
-    var minutes = parseInt(el("bf-audio-timer").value, 10) || 0;
-    if (seq.timer) clearTimeout(seq.timer);
-    if (minutes > 0) {
-      seq.timer = setTimeout(function () { stopSeq("Timer selesai — audio berhenti. Selamat beristirahat."); }, minutes * 60000);
-    }
-    var startIdx = (typeof state !== "undefined") ? chapterIndex(state.bookCode, state.chapter) : 0;
-    speakChapterAt(startIdx >= 0 ? startIdx : 0);
-  });
-  el("bf-audio-stop").addEventListener("click", function () { stopSeq("Audio dihentikan."); });
-
   /* ---------- tema menurut keadaan: tampilkan ---------- */
   function renderThemes() {
     el("bf-themes").innerHTML = EXTRA_THEMES.map(function (t) {
@@ -3240,10 +3149,6 @@ render();
 
   function renderAll() {
     renderFav(); renderPlan(); renderMemo(); renderNotes(); renderPrayers(); renderThemes();
-    if (typeof state !== "undefined") {
-      el("bf-audio-info").textContent = "Mendengarkan mulai dari " + refLabel(state.bookCode, state.chapter) +
-        " (pasal yang sedang dibuka), lalu lanjut otomatis ke pasal berikutnya.";
-    }
   }
   renderAll();
 })();
