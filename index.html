@@ -2037,8 +2037,6 @@ function readerHTML() {
         '" aria-label="Kecepatan audio ' + r + ' kali" data-action="audio-rate" data-rate="' + r + '">' +
         (r === 1 ? "1×" : String(r).replace(".", ",") + "×") + "</button>";
     });
-    h += '<button type="button" class="stop" data-action="audio-stop" aria-label="Berhenti mendengarkan">' +
-      icon(ICONS.stop, 12) + "Berhenti</button>";
     h += '<button type="button" class="rate" data-action="audio-toggle" aria-label="' +
       (audio.status === "playing" ? "Pause audio bacaan" : "Lanjut audio bacaan") + '">' +
       icon(audio.status === "playing" ? ICONS.pause : ICONS.play, 13) +
