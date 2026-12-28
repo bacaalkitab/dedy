@@ -1637,9 +1637,13 @@ function startAudio() {
     return;
   }
   if (audio.status === "paused") {
-    window.speechSynthesis.resume();
+    /* lanjut dari ayat terakhir yang dibacakan, bukan dari awal pasal */
+    window.speechSynthesis.cancel();
     audio.status = "playing";
     renderKeepScroll();
+    var resumeVerse = audio.speakingVerse || 1;
+    var resumeCode = state.bookCode, resumeCh = state.chapter, resumeRate = audio.rate;
+    setTimeout(function () { speakVerse(resumeCode, resumeCh, resumeVerse, resumeRate); }, 250);
     return;
   }
   if (audio.session) audio.session.cancelled = true;
@@ -1651,7 +1655,12 @@ function startAudio() {
   setTimeout(function () { speakVerse(code, ch, verse, rate); }, 250);
 }
 function pauseAudio() {
-  window.speechSynthesis.pause();
+  /* speechSynthesis.pause() tidak andal di Chrome Android (resume sering
+     diam / mengulang dari awal). Jeda yang andal: batalkan ucapan saat ini,
+     ingat ayat yang sedang dibacakan, Lanjut membacakan lagi dari ayat itu. */
+  if (audio.session) audio.session.cancelled = true;
+  audio.session = null;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   audio.status = "paused";
   renderKeepScroll();
 }
